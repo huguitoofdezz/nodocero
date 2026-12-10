@@ -7,9 +7,9 @@ Como las VMs están en el disco externo, las semanas de vacaciones pueden aprove
 
 | Fase | Semana | Trabajo | Prueba de cierre | Estado |
 |---|---|---|---|---|
-| 0 | 10-12 dic | Rediseño, actualización del repositorio y de la documentación | Repositorio actualizado en GitHub | En curso |
+| 0 | 10-12 dic | Rediseño, actualización del repositorio y de la documentación | Repositorio actualizado en GitHub | **Hecho** (10/12) |
 | 1 | 10-18 dic | Crear las 3 VMs en el disco externo; instalar Debian 13 en `nc-fw`; red básica y NAT | Desde `nc-fw`: `curl -I https://deb.debian.org` devuelve 200 | Pendiente |
-| 2 | 14-22 dic | Instalar Debian en `nc-admin` y `nc-srv01` con IP fija; SSH con claves desde el bastión | `ssh nc-srv01` desde `nc-admin` sin contraseña | Pendiente |
+| 2 | 14-22 dic | Instalar Debian en `nc-admin` y `nc-srv01` con IP fija; SSH con claves desde el bastión | `ssh nc-srv01` desde `nc-admin` sin contraseña | **En curso**: `nc-admin` instalado con Ansible, clave SSH y repositorio; falta instalar `nc-srv01` y repartir claves |
 | 3 | Navidad (opcional) / 8-15 ene | Ansible: roles `base`, `seguridad`, `firewall` | Matriz de pruebas del firewall (apartado 3.4 del rediseño) | Pendiente |
 | 4 | 11-22 ene | Docker en `nc-srv01`; Nginx + MySQL + Nextcloud | Acceso a `https://127.0.0.1:8443` y `:8444` desde Windows | Pendiente |
 | 5 | 18-29 ene | Monitorización: node_exporter, Prometheus, Grafana | Panel con las 3 VMs en `https://127.0.0.1:8445` | Pendiente |
@@ -23,3 +23,8 @@ Como las VMs están en el disco externo, las semanas de vacaciones pueden aprove
 
 Cada fase puede crearse como una tarjeta (o *issue*) en el tablero del proyecto, con la prueba
 de cierre como criterio de aceptación.
+
+## Notas de la sesión del 10/12/2026
+
+- `nc-fw` tiene 1 GB de RAM temporalmente: con 512 MB el instalador de Debian entra en modo «poca memoria» y solo funciona en inglés. Volver a 512 MB al terminar las instalaciones.
+- La configuración inicial se hace desde la consola del instalador (Alt+F2, `chroot /target`), como root y sin contraseñas, con `f.sh` (firewall) y `a.sh` (bastión) de la raíz del repositorio.
