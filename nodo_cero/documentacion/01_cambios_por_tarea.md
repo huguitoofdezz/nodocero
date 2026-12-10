@@ -50,6 +50,8 @@ laboratorio. Indicarlo con honestidad o proponer dos copias diarias en un client
 
 ## Tarea 9 · Memoria de requisitos
 
+**Actualizada:** `Tarea_9_Memoria_Requisitos_Nodo_Cero_v2.docx`. La propuesta para el cliente se mantiene con Proxmox; se cambian el ERP por la aplicación comercial existente del cliente, se fija MySQL 8.4 y se añade el apartado 5.4, «Entorno de laboratorio».
+
 Se mantiene el escenario (pyme de 25 usuarios, disponibilidad objetivo 99,5 %, RTO/RPO 4 h).
 Añadir un apartado **«Entorno de laboratorio»**:
 
@@ -108,6 +110,8 @@ En el documento de la tarea, actualizar la captura del árbol del repositorio y 
 `https://github.com/huguitoofdezz/nodocero`.
 
 ## Tarea 13 · Plan Green IT y auditoría energética
+
+**Actualizada:** `Tarea_13_Plan_Green_IT_Auditoria_Energetica_Nodo_Cero_v2.docx`, con los temporizadores, el script y el playbook reales del laboratorio, y el cálculo con telemetria.csv.
 
 El ejemplo de **apagar una VM de Proxmox** se sustituye por **parar contenedores no críticos**.
 

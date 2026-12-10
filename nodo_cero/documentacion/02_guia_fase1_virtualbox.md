@@ -17,6 +17,10 @@ SSH funcionando desde el PC de clase. Guarda las capturas indicadas en la
 
 ### Opción A · Con el script (recomendada)
 
+**Más rápido:** copia la carpeta `virtualbox/` a `F:\Proyecto\NodoCero` y haz doble clic en `1_PREPARAR_LABORATORIO.bat`. Descarga la ISO de Debian 13.8.0, comprueba su SHA256 y crea las 3 VMs en la subcarpeta `VMs`.
+
+A mano, en PowerShell:
+
 1. Descarga el repositorio: en GitHub, botón **Code > Download ZIP**, y descomprímelo en `E:\NodoCero\repo`.
 2. Abre PowerShell en `E:\NodoCero\repo\nodo_cero\virtualbox` y ejecuta (cambia el nombre de la ISO):
 
