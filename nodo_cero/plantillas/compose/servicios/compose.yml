@@ -1,0 +1,70 @@
+# Nodo Cero - servicios de nc-srv01 (Nginx, Nextcloud, MySQL).
+# Desplegado por el rol servicios_web en /opt/nodocero/servicios. Variables en .env (no se sube a Git).
+name: nodocero
+
+services:
+  proxy:
+    image: nginx:stable-alpine
+    container_name: nc-proxy
+    restart: unless-stopped
+    ports:
+      - "8443:8443"   # web corporativa
+      - "8444:8444"   # Nextcloud
+      - "8445:8445"   # Grafana
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+      - ./web:/usr/share/nginx/html:ro
+    networks: [frontend]
+
+  mysql:
+    image: mysql:8.4
+    container_name: nc-mysql
+    restart: unless-stopped
+    command: ["--innodb-buffer-pool-size=256M", "--max-connections=60"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: ${MYSQL_NEXTCLOUD_PASSWORD}
+    volumes:
+      - mysql_datos:/var/lib/mysql
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+  nextcloud:
+    image: nextcloud:stable-apache
+    container_name: nc-nextcloud
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: ${MYSQL_NEXTCLOUD_PASSWORD}
+      NEXTCLOUD_ADMIN_USER: admin
+      NEXTCLOUD_ADMIN_PASSWORD: ${NEXTCLOUD_ADMIN_PASSWORD}
+      NEXTCLOUD_TRUSTED_DOMAINS: "127.0.0.1 localhost 10.10.20.10"
+      OVERWRITEPROTOCOL: https
+      TRUSTED_PROXIES: "172.16.0.0/12"
+      PHP_MEMORY_LIMIT: 512M
+    volumes:
+      - nextcloud_datos:/var/www/html
+    networks: [frontend, backend]
+
+networks:
+  frontend:
+    name: nodocero_frontend
+  backend:
+    internal: true     # VLAN 30 logica: MySQL sin salida a Internet ni acceso desde el proxy
+
+volumes:
+  mysql_datos:
+  nextcloud_datos:

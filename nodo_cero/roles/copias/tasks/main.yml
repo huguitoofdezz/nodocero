@@ -1,0 +1,39 @@
+---
+- name: Grupo de lectura de copias
+  ansible.builtin.group:
+    name: copias
+
+- name: "{{ usuario_admin }} en el grupo copias (lo usa nc-admin para traerlas)"
+  ansible.builtin.user:
+    name: "{{ usuario_admin }}"
+    groups: copias
+    append: true
+
+- name: Carpeta de copias
+  ansible.builtin.file:
+    path: "{{ ruta_copias }}"
+    state: directory
+    owner: root
+    group: copias
+    mode: "0750"
+
+- name: Script de copia
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../scripts/copias/nodocero-backup.sh"
+    dest: /usr/local/sbin/nodocero-backup.sh
+    mode: "0750"
+
+- name: Servicio y temporizador systemd de copia
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "/etc/systemd/system/{{ item }}"
+    mode: "0644"
+  loop: [nodocero-backup.service, nodocero-backup.timer]
+  notify: Recargar systemd copias
+
+- name: Temporizador de copia activo
+  ansible.builtin.systemd_service:
+    name: nodocero-backup.timer
+    enabled: true
+    state: started
+    daemon_reload: true

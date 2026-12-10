@@ -1,0 +1,8 @@
+# {{ ansible_managed }}
+[Unit]
+Description=Nodo Cero - telemetria Green IT
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/nodocero-telemetria.sh

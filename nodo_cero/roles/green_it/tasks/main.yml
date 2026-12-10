@@ -1,0 +1,51 @@
+---
+- name: Carpeta de configuracion
+  ansible.builtin.file:
+    path: /etc/nodocero
+    state: directory
+    mode: "0755"
+
+- name: Lista de contenedores no criticos
+  ansible.builtin.copy:
+    dest: /etc/nodocero/no_criticos.conf
+    content: |
+      # {{ ansible_managed }}
+      # Contenedores que se paran fuera de horario (ver Tarea 13)
+      {% for c in green_no_criticos %}
+      {{ c }}
+      {% endfor %}
+    mode: "0644"
+
+- name: Scripts Green IT
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../scripts/green_it/{{ item }}"
+    dest: "/usr/local/sbin/{{ item }}"
+    mode: "0755"
+  loop:
+    - nodocero-green.sh
+    - nodocero-telemetria.sh
+    - nodocero-informe-green.py
+
+- name: Servicios y temporizadores systemd
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "/etc/systemd/system/{{ item }}"
+    mode: "0644"
+  loop:
+    - nodocero-green-parar.service
+    - nodocero-green-parar.timer
+    - nodocero-green-arrancar.service
+    - nodocero-green-arrancar.timer
+    - nodocero-telemetria.service
+    - nodocero-telemetria.timer
+
+- name: Temporizadores activos
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    enabled: true
+    state: started
+    daemon_reload: true
+  loop:
+    - nodocero-green-parar.timer
+    - nodocero-green-arrancar.timer
+    - nodocero-telemetria.timer

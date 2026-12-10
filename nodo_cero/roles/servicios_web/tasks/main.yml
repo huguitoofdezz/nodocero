@@ -1,0 +1,60 @@
+---
+- name: Docker y Docker Compose (paquetes de Debian)
+  ansible.builtin.apt:
+    name: [docker.io, docker-compose, openssl]
+    state: present
+
+- name: Docker activo
+  ansible.builtin.service:
+    name: docker
+    state: started
+    enabled: true
+
+- name: "{{ usuario_admin }} en el grupo docker"
+  ansible.builtin.user:
+    name: "{{ usuario_admin }}"
+    groups: docker
+    append: true
+
+- name: Copiar la pila de servicios
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../plantillas/compose/servicios/"
+    dest: "{{ ruta_nodocero }}/servicios/"
+    mode: "0644"
+    directory_mode: "0755"
+  register: pila_servicios
+
+- name: Variables secretas (.env)
+  ansible.builtin.template:
+    src: servicios.env.j2
+    dest: "{{ ruta_nodocero }}/servicios/.env"
+    mode: "0600"
+  register: env_servicios
+
+- name: Carpeta de certificados
+  ansible.builtin.file:
+    path: "{{ ruta_nodocero }}/servicios/nginx/certs"
+    state: directory
+    mode: "0755"
+
+- name: Certificado TLS autofirmado (10 anos, solo laboratorio)
+  ansible.builtin.command: >
+    openssl req -x509 -nodes -newkey rsa:2048 -days 3650
+    -subj "/C=ES/ST=Valencia/O=Nodo Cero/CN=nc-srv01.{{ dominio }}"
+    -addext "subjectAltName=DNS:nc-srv01.{{ dominio }},IP:127.0.0.1,IP:{{ ip_srv01 }}"
+    -keyout {{ ruta_nodocero }}/servicios/nginx/certs/nodocero.key
+    -out {{ ruta_nodocero }}/servicios/nginx/certs/nodocero.crt
+  args:
+    creates: "{{ ruta_nodocero }}/servicios/nginx/certs/nodocero.crt"
+
+- name: Levantar servicios (docker compose up -d)
+  ansible.builtin.command: docker compose up -d --remove-orphans
+  args:
+    chdir: "{{ ruta_nodocero }}/servicios"
+  register: compose_up
+  changed_when: "'Started' in compose_up.stderr or 'Recreated' in compose_up.stderr or 'Created' in compose_up.stderr"
+
+- name: Recargar Nginx si cambio su configuracion
+  ansible.builtin.command: docker exec nc-proxy nginx -s reload
+  when: pila_servicios.changed
+  changed_when: true

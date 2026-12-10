@@ -1,0 +1,21 @@
+---
+- name: Reenvio IPv4 en el router
+  ansible.builtin.copy:
+    dest: /etc/sysctl.d/90-nodocero-router.conf
+    content: "net.ipv4.ip_forward = 1\n"
+    mode: "0644"
+  when: "'firewall' in group_names"
+  notify: Aplicar sysctl router
+
+- name: Reglas nftables (validadas con nft -c antes de instalarlas)
+  ansible.builtin.template:
+    src: "{{ 'nc-fw.nft.j2' if 'firewall' in group_names else 'host.nft.j2' }}"
+    dest: /etc/nftables.conf
+    mode: "0755"
+    validate: nft -c -f %s
+  notify: Cargar nftables
+
+- name: nftables habilitado al arranque
+  ansible.builtin.service:
+    name: nftables
+    enabled: true

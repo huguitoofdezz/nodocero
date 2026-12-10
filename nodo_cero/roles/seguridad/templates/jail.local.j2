@@ -1,0 +1,12 @@
+# {{ ansible_managed }}
+[DEFAULT]
+bantime  = 1h
+findtime = 10m
+maxretry = 5
+banaction = nftables-multiport
+banaction_allports = nftables-allports
+ignoreip = 127.0.0.1/8 {{ redes.admin.red }}
+
+[sshd]
+enabled = true
+backend = systemd

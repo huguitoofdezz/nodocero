@@ -1,0 +1,40 @@
+---
+# Variables comunes del laboratorio Nodo Cero.
+
+zona_horaria: Europe/Madrid
+usuario_admin: hugo
+dominio: nodocero.lab
+
+# Red (nombres de interfaz de VirtualBox en Debian 13)
+redes:
+  wan_if: enp0s3
+  servidores: { if: enp0s8, red: 10.10.20.0/24, gw: 10.10.20.1 }
+  admin:      { if: enp0s9, red: 10.10.40.0/24, gw: 10.10.40.1 }
+  usuarios:   { if: enp0s10, red: 10.10.10.0/24, gw: 10.10.10.1 }
+
+ip_srv01: 10.10.20.10
+ip_admin: 10.10.40.10
+puertos_publicados: [8443, 8444, 8445]
+red_docker: 172.16.0.0/12
+
+# Seguridad. Pasar a false cuando el acceso con claves funcione desde el bastion
+# y cuando ya no haga falta entrar a nc-fw desde Windows (puerto 2221).
+ssh_permitir_password: true
+fw_ssh_desde_wan: true
+
+# Rutas en nc-srv01
+ruta_nodocero: /opt/nodocero
+ruta_copias: /srv/copias
+ruta_logs: /var/log/nodocero
+
+# Copias de seguridad (formato OnCalendar de systemd)
+copias_hora: "*-*-* 02:00"
+copias_retencion_dias: 7
+copias_retencion_admin_dias: 14
+copias_traer_hora: "*-*-* 02:30"
+
+# Green IT: contenedores no criticos y horario (formato OnCalendar de systemd)
+green_no_criticos: [nc-nextcloud, nc-grafana]
+green_parar: "Mon..Fri 20:00"
+green_arrancar: "Mon..Fri 07:45"
+green_telemetria_cada: "*:0/5"

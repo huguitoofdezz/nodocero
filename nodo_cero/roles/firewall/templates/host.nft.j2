@@ -1,0 +1,25 @@
+#!/usr/sbin/nft -f
+# {{ ansible_managed }}
+# Firewall de host. No usa "flush ruleset" para no borrar las reglas de Docker:
+# solo se crea/recrea la tabla propia "nodocero_host".
+table inet nodocero_host
+delete table inet nodocero_host
+
+table inet nodocero_host {
+  chain input {
+    type filter hook input priority filter; policy drop;
+    iif lo accept
+    ct state established,related accept
+    ct state invalid drop
+    meta l4proto { icmp, ipv6-icmp } accept
+{% if 'bastion' in group_names %}
+    tcp dport 22 accept comment "bastion: llega por DNAT desde nc-fw (protegido con fail2ban)"
+    ip saddr {{ ip_srv01 }} tcp dport 9100 accept comment "Prometheus -> node_exporter"
+{% else %}
+    ip saddr {{ redes.admin.red }} tcp dport 22 accept comment "SSH solo desde administracion"
+{% endif %}
+{% if 'servidores' in group_names %}
+    ip saddr {{ red_docker }} tcp dport 9100 accept comment "Prometheus (contenedor) -> node_exporter local"
+{% endif %}
+  }
+}

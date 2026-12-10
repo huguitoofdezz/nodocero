@@ -1,0 +1,11 @@
+# {{ ansible_managed }}
+PermitRootLogin no
+PasswordAuthentication {{ 'yes' if ssh_permitir_password else 'no' }}
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+MaxAuthTries 3
+LoginGraceTime 30
+X11Forwarding no
+AllowUsers {{ usuario_admin }}
+ClientAliveInterval 300
+ClientAliveCountMax 2

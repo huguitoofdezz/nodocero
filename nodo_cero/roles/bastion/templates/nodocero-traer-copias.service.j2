@@ -1,0 +1,11 @@
+# {{ ansible_managed }}
+[Unit]
+Description=Nodo Cero - traer copias de nc-srv01 al bastion (copia 2)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User={{ usuario_admin }}
+Environment=ORIGEN={{ usuario_admin }}@{{ ip_srv01 }}:{{ ruta_copias }}/ DESTINO={{ ruta_copias }}/nc-srv01/ RETENCION_DIAS={{ copias_retencion_admin_dias }}
+ExecStart=/usr/local/bin/nodocero-traer-copias.sh

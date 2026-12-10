@@ -1,0 +1,9 @@
+# {{ ansible_managed }}
+[Unit]
+Description=Nodo Cero - arrancar no criticos al inicio del horario
+
+[Timer]
+OnCalendar={{ green_arrancar }}
+
+[Install]
+WantedBy=timers.target

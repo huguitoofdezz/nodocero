@@ -1,0 +1,25 @@
+---
+# Parar o arrancar bajo demanda los contenedores no criticos (Tarea 13).
+#   ansible-playbook playbooks/green_it.yml -e accion=parar
+#   ansible-playbook playbooks/green_it.yml -e accion=arrancar
+#   ansible-playbook playbooks/green_it.yml -e accion=estado
+
+- name: Gestion Green IT de servicios no criticos
+  hosts: servidores
+  gather_facts: false
+  vars:
+    accion: estado
+  tasks:
+    - name: Comprobar la accion
+      ansible.builtin.assert:
+        that: accion in ['parar', 'arrancar', 'estado']
+        fail_msg: "accion debe ser parar, arrancar o estado"
+
+    - name: Ejecutar nodocero-green.sh {{ accion }}
+      ansible.builtin.command: /usr/local/sbin/nodocero-green.sh {{ accion }}
+      register: green
+      changed_when: accion != 'estado'
+
+    - name: Resultado
+      ansible.builtin.debug:
+        var: green.stdout_lines

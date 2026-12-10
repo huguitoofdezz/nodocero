@@ -1,0 +1,33 @@
+---
+- name: Herramientas del bastion
+  ansible.builtin.apt:
+    name: [ansible, git, rsync]
+    state: present
+
+- name: Carpeta de la segunda copia
+  ansible.builtin.file:
+    path: "{{ ruta_copias }}/nc-srv01"
+    state: directory
+    owner: "{{ usuario_admin }}"
+    group: "{{ usuario_admin }}"
+    mode: "0750"
+
+- name: Script para traer las copias (modelo pull)
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../scripts/copias/nodocero-traer-copias.sh"
+    dest: /usr/local/bin/nodocero-traer-copias.sh
+    mode: "0755"
+
+- name: Servicio y temporizador systemd
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "/etc/systemd/system/{{ item }}"
+    mode: "0644"
+  loop: [nodocero-traer-copias.service, nodocero-traer-copias.timer]
+
+- name: Temporizador activo
+  ansible.builtin.systemd_service:
+    name: nodocero-traer-copias.timer
+    enabled: true
+    state: started
+    daemon_reload: true

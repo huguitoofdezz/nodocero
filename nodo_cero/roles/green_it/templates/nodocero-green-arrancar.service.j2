@@ -1,0 +1,8 @@
+# {{ ansible_managed }}
+[Unit]
+Description=Nodo Cero - Green IT: arrancar contenedores no criticos
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/nodocero-green.sh arrancar

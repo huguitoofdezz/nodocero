@@ -1,9 +1,31 @@
 ---
-# Playbook principal de Nodo Cero.
-# Añadir los roles cuando estén implementados y probar primero en el laboratorio.
+# Playbook principal de Nodo Cero. Ejecutar desde nc-admin:
+#   cd ~/nodocero/nodo_cero && ansible-playbook playbooks/site.yml
+# Por fases, con etiquetas:  --tags base,seguridad,firewall  |  --tags servicios  |  --tags monitorizacion
 
-- name: Preparar infraestructura de Nodo Cero
-  hosts: all
-  become: true
-  gather_facts: true
-  roles: []
+- name: Base, seguridad y firewall en todos los equipos
+  hosts: nodocero
+  vars_files:
+    - ../variables/general.yml
+  roles:
+    - { role: base, tags: [base] }
+    - { role: seguridad, tags: [seguridad] }
+    - { role: firewall, tags: [firewall] }
+
+- name: Servicios de nc-srv01
+  hosts: servidores
+  vars_files:
+    - ../variables/general.yml
+    - ../variables/secretos.yml
+  roles:
+    - { role: servicios_web, tags: [servicios] }
+    - { role: monitorizacion, tags: [monitorizacion] }
+    - { role: copias, tags: [copias] }
+    - { role: green_it, tags: [green_it] }
+
+- name: Bastion (copias pull)
+  hosts: bastion
+  vars_files:
+    - ../variables/general.yml
+  roles:
+    - { role: bastion, tags: [bastion, copias] }

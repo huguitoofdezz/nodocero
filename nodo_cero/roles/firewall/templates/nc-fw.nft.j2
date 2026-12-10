@@ -1,0 +1,55 @@
+#!/usr/sbin/nft -f
+# {{ ansible_managed }}
+# nc-fw: router y firewall perimetral de Nodo Cero (sustituye a pfSense).
+flush ruleset
+
+define WAN = "{{ redes.wan_if }}"
+define SRV = "{{ redes.servidores.if }}"
+define ADM = "{{ redes.admin.if }}"
+define USR = "{{ redes.usuarios.if }}"
+define PUBLICADOS = { {{ puertos_publicados | join(', ') }} }
+
+table inet filtro {
+  chain input {
+    type filter hook input priority filter; policy drop;
+    iif lo accept
+    ct state established,related accept
+    ct state invalid drop
+    meta l4proto { icmp, ipv6-icmp } accept
+    iifname $ADM tcp dport 22 accept
+{% if fw_ssh_desde_wan %}
+    iifname $WAN tcp dport 22 accept comment "temporal: gestion durante la instalacion"
+{% endif %}
+    ip saddr {{ ip_srv01 }} tcp dport 9100 accept comment "Prometheus -> node_exporter"
+    limit rate 5/minute log prefix "nft-fw-input-drop: "
+  }
+
+  chain forward {
+    type filter hook forward priority filter; policy drop;
+    ct state established,related accept
+    ct state invalid drop
+    ct status dnat accept comment "servicios publicados por DNAT"
+    iifname $ADM accept comment "administracion -> todo"
+    iifname $SRV oifname $WAN accept comment "servidores -> Internet"
+    iifname $SRV oifname $ADM ip saddr {{ ip_srv01 }} ip daddr {{ ip_admin }} tcp dport 9100 accept
+    iifname $USR oifname $WAN accept comment "usuarios -> Internet"
+    iifname $USR oifname $SRV tcp dport $PUBLICADOS accept comment "usuarios -> servicios"
+    limit rate 5/minute log prefix "nft-fw-forward-drop: "
+  }
+
+  chain output {
+    type filter hook output priority filter; policy accept;
+  }
+}
+
+table ip nat {
+  chain prerouting {
+    type nat hook prerouting priority dstnat;
+    iifname $WAN tcp dport 2222 dnat to {{ ip_admin }}:22 comment "SSH al bastion"
+    iifname $WAN tcp dport $PUBLICADOS dnat to {{ ip_srv01 }} comment "web, Nextcloud, Grafana"
+  }
+  chain postrouting {
+    type nat hook postrouting priority srcnat;
+    oifname $WAN masquerade
+  }
+}

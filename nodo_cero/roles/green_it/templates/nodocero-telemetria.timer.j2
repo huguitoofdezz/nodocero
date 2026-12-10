@@ -1,0 +1,10 @@
+# {{ ansible_managed }}
+[Unit]
+Description=Nodo Cero - telemetria cada 5 minutos
+
+[Timer]
+OnCalendar={{ green_telemetria_cada }}
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,10 @@
+# {{ ansible_managed }}
+[Unit]
+Description=Nodo Cero - copia de seguridad de nc-srv01
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+Environment=RUTA_COPIAS={{ ruta_copias }} RETENCION_DIAS={{ copias_retencion_dias }} RUTA_NODOCERO={{ ruta_nodocero }} RUTA_LOGS={{ ruta_logs }}
+ExecStart=/usr/local/sbin/nodocero-backup.sh

@@ -1,0 +1,10 @@
+# {{ ansible_managed }}
+# Sin Persistent: si el equipo estaba apagado no debe parar servicios al arrancar.
+[Unit]
+Description=Nodo Cero - parar no criticos fuera de horario
+
+[Timer]
+OnCalendar={{ green_parar }}
+
+[Install]
+WantedBy=timers.target

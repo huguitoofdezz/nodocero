@@ -1,0 +1,11 @@
+# {{ ansible_managed }}
+[Unit]
+Description=Nodo Cero - copia diaria (se recupera al arrancar si el equipo estaba apagado)
+
+[Timer]
+OnCalendar={{ copias_hora }}
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

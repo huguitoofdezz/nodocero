@@ -1,0 +1,26 @@
+---
+- name: Copiar la pila de monitorizacion
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../plantillas/compose/monitorizacion/"
+    dest: "{{ ruta_nodocero }}/monitorizacion/"
+    mode: "0644"
+    directory_mode: "0755"
+  register: pila_monitor
+
+- name: Variables secretas (.env)
+  ansible.builtin.template:
+    src: monitorizacion.env.j2
+    dest: "{{ ruta_nodocero }}/monitorizacion/.env"
+    mode: "0600"
+
+- name: Levantar Prometheus y Grafana
+  ansible.builtin.command: docker compose up -d --remove-orphans
+  args:
+    chdir: "{{ ruta_nodocero }}/monitorizacion"
+  register: compose_mon
+  changed_when: "'Started' in compose_mon.stderr or 'Recreated' in compose_mon.stderr or 'Created' in compose_mon.stderr"
+
+- name: Recargar Prometheus si cambio su configuracion
+  ansible.builtin.command: docker kill -s HUP nc-prometheus
+  when: pila_monitor.changed
+  changed_when: true

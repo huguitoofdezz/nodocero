@@ -1,0 +1,11 @@
+# Secretos
+nodo_cero/variables/secretos.yml
+**/.env
+*.key
+# VirtualBox / ISOs (van en el disco externo, no en Git)
+*.vdi
+*.iso
+*.vbox-prev
+# Varios
+*.retry
+__pycache__/

@@ -1,0 +1,39 @@
+---
+- name: Paquetes de seguridad
+  ansible.builtin.apt:
+    name: [fail2ban, python3-systemd]
+    state: present
+
+- name: Bastionado de SSH
+  ansible.builtin.template:
+    src: sshd_nodocero.conf.j2
+    dest: /etc/ssh/sshd_config.d/10-nodocero.conf
+    mode: "0644"
+  notify: Validar y recargar SSH
+
+- name: fail2ban para SSH (backend systemd, acciones nftables)
+  ansible.builtin.template:
+    src: jail.local.j2
+    dest: /etc/fail2ban/jail.local
+    mode: "0644"
+  notify: Reiniciar fail2ban
+
+- name: fail2ban activo
+  ansible.builtin.service:
+    name: fail2ban
+    state: started
+    enabled: true
+
+- name: Parametros de red del kernel
+  ansible.builtin.copy:
+    dest: /etc/sysctl.d/80-nodocero-seguridad.conf
+    content: |
+      net.ipv4.conf.all.rp_filter = 1
+      net.ipv4.conf.default.rp_filter = 1
+      net.ipv4.conf.all.accept_redirects = 0
+      net.ipv4.conf.all.send_redirects = 0
+      net.ipv4.conf.all.accept_source_route = 0
+      net.ipv4.tcp_syncookies = 1
+      net.ipv4.icmp_echo_ignore_broadcasts = 1
+    mode: "0644"
+  notify: Aplicar sysctl

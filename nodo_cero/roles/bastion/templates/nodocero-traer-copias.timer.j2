@@ -1,0 +1,11 @@
+# {{ ansible_managed }}
+[Unit]
+Description=Nodo Cero - traer copias diariamente
+
+[Timer]
+OnCalendar={{ copias_traer_hora }}
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target
