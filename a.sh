@@ -23,15 +23,15 @@ fi
 
 # Clave SSH del administrador
 if [[ ! -f "$CASA/.ssh/id_ed25519" ]]; then
-  sudo -u "$USUARIO" mkdir -p "$CASA/.ssh"
-  sudo -u "$USUARIO" ssh-keygen -t ed25519 -N "" -C "$USUARIO@nc-admin" -f "$CASA/.ssh/id_ed25519"
+  runuser -u "$USUARIO" -- mkdir -p "$CASA/.ssh"
+  runuser -u "$USUARIO" -- ssh-keygen -t ed25519 -N "" -C "$USUARIO@nc-admin" -f "$CASA/.ssh/id_ed25519"
 fi
 
 # Repositorio
 if [[ ! -d "$CASA/nodocero/.git" ]]; then
-  sudo -u "$USUARIO" git clone "$REPO" "$CASA/nodocero"
+  runuser -u "$USUARIO" -- git clone "$REPO" "$CASA/nodocero"
 else
-  sudo -u "$USUARIO" git -C "$CASA/nodocero" pull --ff-only
+  runuser -u "$USUARIO" -- git -C "$CASA/nodocero" pull --ff-only
 fi
 
 ansible --version | head -n 1
