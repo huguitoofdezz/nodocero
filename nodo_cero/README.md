@@ -101,6 +101,7 @@ ansible-playbook playbooks/site.yml --ask-become-pass   # resto (monitorización
 
 Plan y estado: [documentacion/roadmap.md](documentacion/roadmap.md).
 Cambios en las entregas anteriores: [documentacion/01_cambios_por_tarea.md](documentacion/01_cambios_por_tarea.md).
+Justificación de las tecnologías que cambian: [documentacion/03_justificacion_tecnologias.md](documentacion/03_justificacion_tecnologias.md).
 
 > Pruebas solo sobre sistemas propios o con autorización. Este repositorio forma parte del
 > Proyecto Intermodular de 2.º ASIR.

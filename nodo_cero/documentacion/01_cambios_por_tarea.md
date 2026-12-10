@@ -70,7 +70,7 @@ Requisito de base de datos: **MySQL Community Server 8.4 LTS** (eliminar Postgre
 | Proxmox VE (hipervisor) | Oracle VirtualBox en el PC de clase |
 | pfSense | `nc-fw`: Debian 13 + nftables |
 | VLAN 10, 20, 30, 40 | Redes internas de VirtualBox `nc-vlan10-usuarios`, `nc-vlan20-servidores`, `nc-vlan40-admin`; VLAN 30 → red Docker interna `backend` |
-| Nginx/WAF | Contenedor `nc-proxy` (Nginx) con TLS y cabeceras de seguridad |
+| Nginx/WAF | Contenedor `nc-proxy` (Nginx) con TLS y cabeceras de seguridad; WAF como mejora futura |
 | ERP | Retirado del laboratorio (ver justificación en el rediseño) |
 | Nextcloud | Contenedor `nc-nextcloud` |
 | PostgreSQL | Contenedor `nc-mysql` (MySQL 8.4) |
@@ -85,8 +85,8 @@ Las pruebas pendientes de esta tarea pasan al plan de pruebas del [roadmap](road
 
 ## Tarea 11 · Stack tecnológico
 
-Sustituir la tabla del stack por la del apartado 4 del rediseño. Puntos que hay que justificar
-en el texto:
+Sustituir la tabla del stack por la del apartado 4 del rediseño. La justificación completa de cada
+cambio está en [03_justificacion_tecnologias.md](03_justificacion_tecnologias.md). Resumen:
 
 1. **VirtualBox en lugar de Proxmox:** el PC de clase tiene Windows y la virtualización anidada fue inestable.
 2. **nftables en lugar de pfSense:** pfSense (FreeBSD) necesita más recursos y no se automatiza bien con Ansible; nftables es nativo de Debian y se gestiona como código.

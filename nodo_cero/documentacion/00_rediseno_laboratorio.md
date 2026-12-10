@@ -124,7 +124,7 @@ para traerlas. Si el servidor se viera comprometido, no podría borrar la segund
 | Debian 13 (sin entorno gráfico) | Sistema base de las 3 VMs | — |
 | nftables | Firewall perimetral y de cada host | pfSense / UFW |
 | Docker + Docker Compose | Despliegue reproducible de servicios | Contenedores LXC de Proxmox |
-| Nginx | Proxy inverso con TLS y web corporativa | Nginx/WAF (se mantiene) |
+| Nginx | Proxy inverso con TLS, cabeceras de seguridad y web corporativa | Nginx/WAF (el WAF queda como mejora futura) |
 | **MySQL Community 8.4 LTS** | Base de datos única del proyecto | PostgreSQL (se elimina) |
 | Nextcloud | Archivos compartidos de la pyme | Nextcloud (se mantiene) |
 | Ansible | Automatización (IaC) desde el bastión | Se mantiene |
@@ -133,7 +133,7 @@ para traerlas. Si el servidor se viera comprometido, no podría borrar la segund
 | fail2ban + SSH con claves | Bastionado del acceso remoto | — |
 | Git + GitHub | Control de versiones y entrega | Se mantiene |
 
-**Componentes retirados:** Proxmox VE, Proxmox Backup Server, pfSense, PostgreSQL y el ERP.
+**Componentes retirados:** Proxmox VE, Proxmox Backup Server, pfSense, PostgreSQL, el ERP y el WAF (justificación completa en [03_justificacion_tecnologias.md](03_justificacion_tecnologias.md)).
 El ERP se elimina porque los ERP libres habituales (Odoo, por ejemplo) requieren PostgreSQL y
 consumen más RAM de la disponible; su función se cubre en la propuesta comercial como servicio
 externo, no como parte del laboratorio.
