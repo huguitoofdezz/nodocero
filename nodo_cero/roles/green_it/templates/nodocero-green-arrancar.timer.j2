@@ -4,6 +4,9 @@ Description=Nodo Cero - arrancar no criticos al inicio del horario
 
 [Timer]
 OnCalendar={{ green_arrancar }}
+# Las VMs del laboratorio se encienden en horario de clase, no a las 7:45:
+# si se perdio la hora, se ejecuta nada mas arrancar el equipo.
+Persistent=true
 
 [Install]
 WantedBy=timers.target
