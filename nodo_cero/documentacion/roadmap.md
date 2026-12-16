@@ -14,7 +14,7 @@ Como las VMs están en el disco externo, las semanas de vacaciones pueden aprove
 | 4 | 11-22 ene | Docker en `nc-srv01`; Nginx + MySQL + Nextcloud | Acceso a `https://127.0.0.1:8443` y `:8444` desde Windows | **Hecho** (16/12): contenedores arriba, MySQL `healthy` en 2 min; `curl` desde `nc-admin`: 8443 → 200, 8444 → 302 a `/login` de Nextcloud. Comprobado desde Chrome en Windows tras importar el certificado del laboratorio en el almacén del usuario (capturas en `evidencias/`) |
 | 5 | 18-29 ene | Monitorización: node_exporter, Prometheus, Grafana | Panel con las 3 VMs en `https://127.0.0.1:8445` | **Hecho** (16/12): panel «Nodo Cero - Equipos del laboratorio» aprovisionado; las 3 VMs en marcha |
 | 6 | 25 ene-5 feb | Copias de seguridad y **prueba de restauración** | Restaurar la base de datos de Nextcloud desde la copia de `nc-admin` | **Hecho** (16/12): copia de 329 MB en `nc-srv01` y en `nc-admin` con SHA256; restauración en un MySQL temporal idéntica a producción (`nodocero-probar-restauracion.sh`) |
-| 7 | 1-12 feb | Green IT: automatización y telemetría durante al menos 1 semana | Informe con datos reales de `telemetria.csv` | Pendiente |
+| 7 | 1-12 feb | Green IT: automatización y telemetría durante al menos 1 semana | Informe con datos reales de `telemetria.csv` | **En curso** (16/12): telemetría cada 5 min desde las 18:45; parada de no críticos a las 20:00 y arranque persistente; falta acumular 1 semana y generar el informe |
 | 8 | 8-19 feb | Cierre: actualizar Tareas 6-13, capturas, memoria final y presentación | Entrega | Pendiente |
 
 > Las prácticas FCT empiezan a finales de febrero de 2027: el objetivo es cerrar la fase 8 antes.
@@ -36,3 +36,4 @@ de cierre como criterio de aceptación.
 - Pila de servicios desplegada con Ansible (`--tags servicios`) sin errores.
 - Monitorización desplegada: node_exporter en las 3 VMs, Prometheus y Grafana en `nc-srv01`. Corregido un fallo: `SIGHUP` durante el arranque mataba Prometheus (código 129); ahora se reinicia.
 - Copias: primera copia manual (329 MB) traída a `nc-admin` y verificada; prueba de restauración correcta (139 tablas, 1 usuario, 78 ficheros; 14 s de importación).
+- Green IT desplegado. Primera muestra de `telemetria.csv` (18:45): MySQL 542 MiB, Grafana 334 MiB, Nextcloud 228 MiB, Prometheus 49 MiB, Nginx 4 MiB; carga 0,38.
