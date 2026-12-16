@@ -19,3 +19,8 @@ Guardar aquí solo las capturas necesarias para acreditar cada fase. Nombre reco
 | 6 | `fase6_restauracion.png` | Restauración probada |
 | 7 | `fase7_green_parar.png` | Contenedores parados por el temporizador y registro en `green_eventos.csv` |
 | 7 | `fase7_informe.png` | Salida de `nodocero-informe-green.py` |
+
+## Capturas guardadas
+
+- `fase4_web_corporativa_8443.png`: web corporativa servida por Nginx en `nc-srv01`, vista desde Windows (16/12/2026).
+- `fase4_nextcloud_login_8444.png`: pantalla de acceso de Nextcloud a través del proxy inverso (16/12/2026).
