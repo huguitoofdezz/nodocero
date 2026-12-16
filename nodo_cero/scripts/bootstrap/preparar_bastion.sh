@@ -12,7 +12,7 @@ apt-get update
 apt-get install -y ansible git openssh-client python3
 
 # Nombres de los equipos del laboratorio
-if ! grep -q "nodocero" /etc/hosts; then
+if ! grep -q "nc-srv01" /etc/hosts; then
   cat >> /etc/hosts <<'EOF'
 # nodocero
 10.10.40.1   nc-fw
