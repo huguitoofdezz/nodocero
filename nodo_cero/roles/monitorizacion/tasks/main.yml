@@ -20,8 +20,10 @@
   register: compose_mon
   changed_when: "'Started' in compose_mon.stderr or 'Recreated' in compose_mon.stderr or 'Created' in compose_mon.stderr"
 
-- name: Recargar Prometheus si cambio su configuracion
-  ansible.builtin.command: docker kill -s HUP nc-prometheus
+# Se reinicia en vez de enviar SIGHUP: si la senal llega mientras Prometheus
+# aun esta arrancando, el proceso muere (codigo 129) y no vuelve a levantarse.
+- name: Reiniciar Prometheus si cambio su configuracion
+  ansible.builtin.command: docker restart nc-prometheus
   when: pila_monitor.changed
   changed_when: true
 
