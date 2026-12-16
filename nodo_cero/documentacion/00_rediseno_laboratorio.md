@@ -157,7 +157,7 @@ se ejecuta al arrancar si no pudo hacerse a su hora.
 | Riesgo | Medida |
 |---|---|
 | Solo 2 núcleos | 3 VMs, arranque por fases, Grafana y Nextcloud apagables fuera de horario (Green IT) |
-| Disco externo USB (lento y extraíble) | Discos VDI dinámicos, no desconectar con VMs encendidas, copia 3 fuera del disco |
+| Disco externo USB (lento y extraíble) | Discos VDI dinámicos con **caché de E/S del anfitrión** activada en el controlador SATA; MySQL sin binlog y con `innodb_flush_log_at_trx_commit=2`; no desconectar con VMs encendidas; copia 3 fuera del disco. **Medido el 16/12/2026:** sin estos ajustes, la primera inicialización de MySQL tardó 33 minutos |
 | Cambio de letra de unidad entre equipos | Al llevar el disco a otro PC: *Máquina > Añadir* y elegir el `.vbox`; la ISO se desconecta tras instalar |
 | Quedarse sin acceso SSH por un error de firewall | Ansible valida las reglas con `nft -c` antes de aplicarlas; acceso por consola de VirtualBox siempre disponible |
 | Contraseñas en el repositorio | `variables/secretos.yml` y `.env` en `.gitignore`; solo se sube el `.example` |

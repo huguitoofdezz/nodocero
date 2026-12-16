@@ -85,7 +85,7 @@ foreach ($vm in $Vms) {
 
     # Almacenamiento: disco dinamico + ISO
     $Disco = Join-Path (Join-Path $RutaVMs $n) "$n.vdi"
-    VBox storagectl $n --name SATA --add sata --controller IntelAhci --portcount 2 --bootable on
+    VBox storagectl $n --name SATA --add sata --controller IntelAhci --portcount 2 --bootable on --hostiocache on
     VBox createmedium disk --filename $Disco --size $vm.DiscoMB --format VDI --variant Standard
     VBox storageattach $n --storagectl SATA --port 0 --device 0 --type hdd --medium $Disco
     VBox storageattach $n --storagectl SATA --port 1 --device 0 --type dvddrive --medium $IsoDebian

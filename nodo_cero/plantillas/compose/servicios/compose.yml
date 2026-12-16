@@ -21,7 +21,13 @@ services:
     image: mysql:8.4
     container_name: nc-mysql
     restart: unless-stopped
-    command: ["--innodb-buffer-pool-size=256M", "--max-connections=60"]
+    command:
+      - --innodb-buffer-pool-size=256M
+      - --max-connections=60
+      # Disco del laboratorio lento (USB + VDI dinamico): menos escrituras forzadas a disco.
+      # Sin binlog (no hay replicacion) y vaciado del redo log una vez por segundo.
+      - --skip-log-bin
+      - --innodb-flush-log-at-trx-commit=2
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: nextcloud
@@ -35,7 +41,7 @@ services:
       interval: 20s
       timeout: 5s
       retries: 10
-      start_period: 60s
+      start_period: 900s   # la primera inicializacion puede tardar mucho en el disco USB
 
   nextcloud:
     image: nextcloud:stable-apache
