@@ -25,3 +25,4 @@ Guardar aquí solo las capturas necesarias para acreditar cada fase. Nombre reco
 - `fase4_web_corporativa_8443.png`: web corporativa servida por Nginx en `nc-srv01`, vista desde Windows (16/12/2026).
 - `fase4_nextcloud_login_8444.png`: pantalla de acceso de Nextcloud a través del proxy inverso (16/12/2026).
 - `fase5_grafana_3_equipos.png`: panel de Grafana aprovisionado por Ansible con las 3 VMs en marcha (16/12/2026). Conviene repetir la captura tras unas horas de datos.
+- `fase6_prueba_restauracion.jpg`: prueba de restauración desde la copia de `nc-admin` a un MySQL temporal; 139 tablas, 1 usuario y 78 ficheros iguales que en producción; importación en 14 s (16/12/2026).
