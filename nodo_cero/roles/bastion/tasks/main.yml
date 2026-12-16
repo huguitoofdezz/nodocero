@@ -18,6 +18,12 @@
     dest: /usr/local/bin/nodocero-traer-copias.sh
     mode: "0755"
 
+- name: Script de prueba de restauracion (fase 6)
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../scripts/copias/nodocero-probar-restauracion.sh"
+    dest: /usr/local/bin/nodocero-probar-restauracion.sh
+    mode: "0755"
+
 - name: Servicio y temporizador systemd
   ansible.builtin.template:
     src: "{{ item }}.j2"
