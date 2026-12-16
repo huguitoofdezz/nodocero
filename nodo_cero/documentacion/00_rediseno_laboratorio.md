@@ -66,8 +66,8 @@ Por tanto, el laboratorio se rediseña para:
 |---|---|---|---|---|---|
 | `nc-fw` | Router y firewall perimetral con **nftables** (sustituye a pfSense), NAT y DNAT | 1 | 512 MB | 8 GB | NAT + 2 redes internas (+1 opcional) |
 | `nc-admin` | **Bastión** de administración, nodo de control **Ansible**, segunda copia de seguridad | 1 | 1 GB | 20 GB | `nc-vlan40-admin` |
-| `nc-srv01` | Servidor de servicios con **Docker Compose**: Nginx, Nextcloud, MySQL, Prometheus, Grafana | 2 | 4 GB | 40 GB | `nc-vlan20-servidores` |
-| **Total** | | 4 | **5,5 GB** | 68 GB máx. | |
+| `nc-srv01` | Servidor de servicios con **Docker Compose**: Nginx, Nextcloud, MySQL, Prometheus, Grafana | 1 | 4 GB | 40 GB | `nc-vlan20-servidores` |
+| **Total** | | 3 | **5,5 GB** | 68 GB máx. | |
 
 Con 16 GB quedan unos 10 GB para Windows y otras aplicaciones. Si un día hiciera falta,
 `nc-srv01` funciona con 3 GB y `nc-admin` con 768 MB.
@@ -156,6 +156,7 @@ se ejecuta al arrancar si no pudo hacerse a su hora.
 
 | Riesgo | Medida |
 |---|---|
+| **Hyper-V activo en el Windows de clase** (comprobado el 16/12/2026 en `VBox.log`: «VT-x is not available», VirtualBox funciona sobre Hyper-V, el llamado «modo tortuga») | Todas las VMs con **1 vCPU**: con 2 vCPU, `nc-srv01` sufrió bloqueos de CPU (`soft lockup ... stuck for 213s`) durante la inicialización de MySQL. Es también la causa más probable de los fallos de Proxmox anidado. Desactivar Hyper-V requiere permisos de administrador del centro |
 | Solo 2 núcleos | 3 VMs, arranque por fases, Grafana y Nextcloud apagables fuera de horario (Green IT) |
 | Disco externo USB (lento y extraíble) | Discos VDI dinámicos con **caché de E/S del anfitrión** activada en el controlador SATA; MySQL sin binlog y con `innodb_flush_log_at_trx_commit=2`; no desconectar con VMs encendidas; copia 3 fuera del disco. **Medido el 16/12/2026:** sin estos ajustes, la primera inicialización de MySQL tardó 33 minutos |
 | Cambio de letra de unidad entre equipos | Al llevar el disco a otro PC: *Máquina > Añadir* y elegir el `.vbox`; la ISO se desconecta tras instalar |

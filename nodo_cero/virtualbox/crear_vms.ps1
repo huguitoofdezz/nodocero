@@ -30,7 +30,7 @@ function VBox {
 $Vms = @(
     @{ Nombre = "nc-fw";    Cpus = 1; RamMB = 512;  DiscoMB = 8192 },
     @{ Nombre = "nc-admin"; Cpus = 1; RamMB = 1024; DiscoMB = 20480 },
-    @{ Nombre = "nc-srv01"; Cpus = 2; RamMB = 4096; DiscoMB = 40960 }
+    @{ Nombre = "nc-srv01"; Cpus = 1; RamMB = 4096; DiscoMB = 40960 }
 )
 
 $Registradas = (& $VBox list vms) -join "`n"
