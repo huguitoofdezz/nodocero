@@ -24,3 +24,8 @@
   ansible.builtin.command: docker kill -s HUP nc-prometheus
   when: pila_monitor.changed
   changed_when: true
+
+- name: Reiniciar Grafana si cambio su aprovisionamiento (fuente de datos y paneles)
+  ansible.builtin.command: docker restart nc-grafana
+  when: pila_monitor.changed
+  changed_when: true
