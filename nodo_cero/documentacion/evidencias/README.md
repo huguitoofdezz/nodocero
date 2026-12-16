@@ -26,3 +26,4 @@ Guardar aquí solo las capturas necesarias para acreditar cada fase. Nombre reco
 - `fase4_nextcloud_login_8444.png`: pantalla de acceso de Nextcloud a través del proxy inverso (16/12/2026).
 - `fase5_grafana_3_equipos.png`: panel de Grafana aprovisionado por Ansible con las 3 VMs en marcha (16/12/2026). Conviene repetir la captura tras unas horas de datos.
 - `fase6_prueba_restauracion.jpg`: prueba de restauración desde la copia de `nc-admin` a un MySQL temporal; 139 tablas, 1 usuario y 78 ficheros iguales que en producción; importación en 14 s (16/12/2026).
+- `fase3_matriz_firewall.jpg`: matriz de pruebas del firewall (`scripts/pruebas/matriz_firewall.sh`) tras cargar las reglas definitivas en `nc-fw`: 9 correctas, 0 fallos (16/12/2026).
