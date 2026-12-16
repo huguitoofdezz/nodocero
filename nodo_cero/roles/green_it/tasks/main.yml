@@ -9,7 +9,7 @@
   ansible.builtin.copy:
     dest: /etc/nodocero/no_criticos.conf
     content: |
-      # {{ ansible_managed }}
+      # Gestionado por Ansible (rol green_it). No editar a mano.
       # Contenedores que se paran fuera de horario (ver Tarea 13)
       {% for c in green_no_criticos %}
       {{ c }}
